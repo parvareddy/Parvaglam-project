@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ParvAglam Makeovers & Events</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#E8437A;
+  --rose-light:#F7A8C4;
+  --rose-pale:#FEF0F5;
+  --gold:#C9963A;
+  --gold-light:#F0D5A0;
+  --deep:#2C1020;
+  --charcoal:#5C3D4A;
+  --white:#FFFFFF;
+  --cream:#FDF8FA;
+  --border:#F0D0DD;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--deep);overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--rose-pale)}
+::-webkit-scrollbar-thumb{background:var(--rose-light);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-logo-circle{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--gold)}
+.nav-brand-text{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--deep);letter-spacing:0.05em}
+.nav-brand-text span{color:var(--rose)}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-size:0.85rem;font-weight:600;color:var(--charcoal);text-decoration:none;letter-spacing:0.04em;transition:color 0.2s}
+.nav-links a:hover{color:var(--rose)}
+.nav-book{background:linear-gradient(135deg,var(--rose),#C42060);color:#fff;border:none;padding:10px 22px;border-radius:25px;font-family:'Nunito',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;letter-spacing:0.04em;transition:transform 0.15s,box-shadow 0.2s}
+.nav-book:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,67,122,0.4)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--rose);border-radius:2px;transition:all 0.3s}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,#FEF0F5 0%,#FFF5F8 40%,#FDE8F0 100%);display:flex;align-items:center;padding:80px 2rem 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(232,67,122,0.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,150,58,0.07) 0%,transparent 70%);pointer-events:none}
+.hero-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%}
+.hero-left{z-index:2}
+.hero-tagline{display:inline-flex;align-items:center;gap:8px;background:rgba(232,67,122,0.1);border:1px solid rgba(232,67,122,0.2);color:var(--rose);font-size:0.75rem;font-weight:700;padding:6px 14px;border-radius:20px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-tagline::before{content:'✦'}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;line-height:1.05;letter-spacing:-0.02em;color:var(--deep);margin-bottom:0.5rem}
+.hero-title .brand{color:var(--rose)}
+.hero-sub-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;font-style:italic;color:var(--gold);margin-bottom:1.25rem;letter-spacing:0.03em}
+.hero-desc{font-size:0.95rem;color:var(--charcoal);line-height:1.75;max-width:440px;margin-bottom:2rem}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-rose{background:linear-gradient(135deg,var(--rose),#C42060);color:#fff;border:none;padding:14px 30px;border-radius:30px;font-family:'Nunito',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;letter-spacing:0.02em}
+.btn-rose:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(232,67,122,0.45)}
+.btn-outline{background:transparent;color:var(--rose);border:2px solid var(--rose);padding:12px 26px;border-radius:30px;font-family:'Nunito',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{background:var(--rose);color:#fff}
+.hero-stats{display:flex;gap:2.5rem}
+.hero-stat .num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--rose)}
+.hero-stat .lbl{font-size:0.75rem;font-weight:600;color:var(--charcoal);letter-spacing:0.05em;text-transform:uppercase}
+.hero-right{z-index:2;position:relative}
+.hero-img-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-img-grid img{width:100%;border-radius:16px;object-fit:cover;transition:transform 0.3s}
+.hero-img-grid img:hover{transform:scale(1.03)}
+.hero-img-grid img:first-child{grid-row:1/3;height:380px;border-radius:20px}
+.hero-img-grid img:nth-child(2){height:180px}
+.hero-img-grid img:nth-child(3){height:180px}
+.hero-badge{position:absolute;top:-15px;right:-15px;width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#E8B84B);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(201,150,58,0.4);animation:spin-slow 12s linear infinite}
+.hero-badge span:first-child{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#fff}
+.hero-badge span:last-child{font-size:0.55rem;font-weight:700;color:rgba(255,255,255,0.85);text-transform:uppercase;letter-spacing:0.05em}
+@keyframes spin-slow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+/* OCCASION STRIP */
+.occasion-strip{background:linear-gradient(135deg,var(--rose),#C42060);padding:1.25rem 2rem;overflow:hidden}
+.occasion-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+.occasion-label{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:rgba(255,255,255,0.8);white-space:nowrap}
+.occasion-items{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center}
+.occasion-item{display:flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;color:#fff;letter-spacing:0.06em;text-transform:uppercase}
+.occasion-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.5)}
+
+/* SECTION BASE */
+section{padding:80px 2rem}
+.container{max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:700;color:var(--rose);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem}
+.section-eyebrow::before,.section-eyebrow::after{content:'';width:30px;height:1px;background:var(--rose-light)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,3rem);font-weight:700;color:var(--deep);line-height:1.15;letter-spacing:-0.01em}
+.section-sub{font-size:0.95rem;color:var(--charcoal);line-height:1.7;margin-top:0.75rem}
+
+/* SERVICES */
+.services{background:#fff}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.service-card{background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:2rem 1.5rem;text-align:center;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rose),var(--gold));transform:scaleX(0);transition:transform 0.3s}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(232,67,122,0.15);border-color:var(--rose-light)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon-wrap{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#FEF0F5,#FDDCEA);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:2rem;transition:all 0.3s}
+.service-card:hover .service-icon-wrap{background:linear-gradient(135deg,var(--rose),#C42060);border-color:transparent}
+.service-card:hover .service-icon{filter:brightness(10)}
+.service-icon{font-size:1.8rem;transition:all 0.3s}
+.service-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--deep);margin-bottom:0.5rem}
+.service-brief{font-size:0.82rem;color:var(--charcoal);line-height:1.55}
+.service-arrow{display:inline-flex;align-items:center;gap:4px;font-size:0.78rem;font-weight:700;color:var(--rose);margin-top:0.75rem;letter-spacing:0.04em}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(44,16,32,0.7);backdrop-filter:blur(6px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:24px;max-width:900px;width:100%;max-height:92vh;overflow-y:auto;transform:translateY(30px) scale(0.97);transition:transform 0.3s;position:relative}
+.modal-overlay.active .modal{transform:translateY(0) scale(1)}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:var(--rose-pale);border:1px solid var(--border);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--rose);font-weight:700;z-index:10;transition:background 0.2s}
+.modal-close:hover{background:var(--rose);color:#fff}
+.modal-hero{height:260px;overflow:hidden;border-radius:24px 24px 0 0;position:relative}
+.modal-hero img{width:100%;height:100%;object-fit:cover}
+.modal-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(44,16,32,0.6) 0%,transparent 50%)}
+.modal-hero-title{position:absolute;bottom:1.5rem;left:1.5rem;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#fff}
+.modal-body{padding:2rem}
+.modal-desc{font-size:0.92rem;color:var(--charcoal);line-height:1.75;margin-bottom:1.75rem}
+.modal-features{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.75rem}
+.modal-feature{display:flex;align-items:flex-start;gap:10px;background:var(--rose-pale);border:1px solid var(--border);border-radius:12px;padding:0.9rem 1rem}
+.modal-feature-icon{font-size:1.3rem;flex-shrink:0}
+.modal-feature-text{font-size:0.83rem;color:var(--charcoal);line-height:1.5}
+.modal-feature-text strong{display:block;font-size:0.88rem;color:var(--deep);margin-bottom:2px}
+.modal-gallery{margin-bottom:1.75rem}
+.modal-gallery-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--deep);margin-bottom:1rem}
+.modal-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.modal-gallery-grid img{width:100%;height:140px;object-fit:cover;border-radius:12px;transition:transform 0.2s;cursor:pointer}
+.modal-gallery-grid img:hover{transform:scale(1.04)}
+.modal-pricing{background:linear-gradient(135deg,#FEF0F5,#FFF5F8);border:1px solid var(--border);border-radius:16px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.modal-price-label{font-size:0.78rem;font-weight:700;color:var(--rose);letter-spacing:0.06em;text-transform:uppercase}
+.modal-price-range{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--deep)}
+.modal-cta{background:linear-gradient(135deg,var(--rose),#C42060);color:#fff;border:none;padding:14px 32px;border-radius:30px;font-family:'Nunito',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;width:100%;transition:transform 0.2s,box-shadow 0.2s;letter-spacing:0.03em}
+.modal-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,67,122,0.45)}
+
+/* WHY US */
+.why{background:linear-gradient(135deg,var(--deep) 0%,#3D1525 100%)}
+.why .section-title{color:#fff}
+.why .section-eyebrow{color:var(--gold-light)}
+.why .section-eyebrow::before,.why .section-eyebrow::after{background:var(--gold-light);opacity:0.5}
+.why .section-sub{color:rgba(255,255,255,0.6)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.5rem}
+.why-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:1.75rem 1.25rem;text-align:center;transition:all 0.3s}
+.why-card:hover{background:rgba(232,67,122,0.12);border-color:rgba(232,67,122,0.3);transform:translateY(-4px)}
+.why-icon{font-size:2.2rem;margin-bottom:1rem;display:block}
+.why-card h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:0.5rem}
+.why-card p{font-size:0.8rem;color:rgba(255,255,255,0.55);line-height:1.6}
+
+/* GALLERY */
+.gallery{background:var(--cream)}
+.gallery-masonry{columns:3;gap:16px;margin-top:2rem}
+.gallery-item{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;cursor:pointer;position:relative}
+.gallery-item img{width:100%;display:block;transition:transform 0.4s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(44,16,32,0.7) 0%,transparent 50%);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:1rem}
+.gallery-item:hover .gallery-item-overlay{opacity:1}
+.gallery-item-label{font-size:0.82rem;font-weight:700;color:#fff;letter-spacing:0.05em}
+
+/* CONTACT */
+.contact{background:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:1.25rem}
+.contact-card{display:flex;align-items:flex-start;gap:14px;background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:1.25rem 1.5rem}
+.contact-icon-circle{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--rose),#C42060);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.contact-card-label{font-size:0.72rem;font-weight:700;color:var(--rose);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px}
+.contact-card-value{font-size:0.92rem;color:var(--deep);font-weight:600}
+.contact-card-sub{font-size:0.8rem;color:var(--charcoal);margin-top:2px}
+.book-form{background:var(--rose-pale);border:1px solid var(--border);border-radius:20px;padding:2rem}
+.book-form h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--deep);margin-bottom:1.5rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:0.78rem;font-weight:700;color:var(--charcoal);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'Nunito',sans-serif;font-size:0.88rem;color:var(--deep);background:#fff;outline:none;transition:border-color 0.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--rose)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* FOOTER */
+footer{background:var(--deep);padding:3rem 2rem 1.5rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.footer-brand p{font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.7;margin-top:0.75rem;max-width:260px}
+.footer-logo-text{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#fff}
+.footer-logo-text span{color:var(--rose)}
+.footer-col h4{font-size:0.8rem;font-weight:700;color:var(--rose-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.footer-col ul li a{font-size:0.84rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s}
+.footer-col ul li a:hover{color:var(--rose-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:0.8rem;color:rgba(255,255,255,0.35)}
+.social-links{display:flex;gap:10px}
+.social-link{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:0.95rem;text-decoration:none;transition:background 0.2s}
+.social-link:hover{background:var(--rose)}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;right:30px;background:var(--deep);color:#fff;padding:14px 22px;border-radius:14px;font-size:0.88rem;font-weight:600;z-index:3000;transform:translateY(80px);opacity:0;transition:all 0.4s;display:flex;align-items:center;gap:8px;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-dot{width:8px;height:8px;border-radius:50%;background:var(--rose)}
+
+/* STICKY BOOK BTN */
+.sticky-book{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:900;background:linear-gradient(135deg,var(--rose),#C42060);color:#fff;border:none;padding:15px 32px;border-radius:35px;font-family:'Nunito',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;box-shadow:0 8px 32px rgba(232,67,122,0.5);display:flex;align-items:center;gap:8px;letter-spacing:0.03em;transition:transform 0.2s,box-shadow 0.2s;white-space:nowrap}
+.sticky-book:hover{transform:translateX(-50%) translateY(-3px);box-shadow:0 14px 40px rgba(232,67,122,0.6)}
+.sticky-book .pulse{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.9);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.4)}}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-container{grid-template-columns:1fr;text-align:center}
+  .hero-desc{margin:0 auto 2rem}
+  .hero-actions,.hero-stats{justify-content:center}
+  .hero-right{display:none}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .gallery-masonry{columns:2}
+}
+@media(max-width:600px){
+  nav .nav-links,.nav-book{display:none}
+  .hamburger{display:flex}
+  .services-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .modal-features{grid-template-columns:1fr}
+  .modal-gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-masonry{columns:1}
+  .footer-top{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-logo-circle">P</div>
+      <div class="nav-brand-text">PARV<span>AGLAM</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-book" onclick="scrollToBook()">Book Appointment</button>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-left">
+      <div class="hero-tagline">Makeovers & Events Studio</div>
+      <h1 class="hero-title"><span class="brand">ParvAglam</span><br>Makeovers &<br>Events</h1>
+      <p class="hero-sub-title">Transforming Beauty into Elegance</p>
+      <p class="hero-desc">Your one-stop destination for bridal makeup, hairstyling, dress designing, saree draping, photoshoots, and surprise event planning. Present in India & Malaysia.</p>
+      <div class="hero-actions">
+        <button class="btn-rose" onclick="scrollToBook()">💄 Book Appointment</button>
+        <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">500+</div><div class="lbl">Happy Brides</div></div>
+        <div class="hero-stat"><div class="num">8+</div><div class="lbl">Years Experience</div></div>
+        <div class="hero-stat"><div class="num">2</div><div class="lbl">Countries</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-badge"><span>★</span><span>PREMIUM</span></div>
+      <div class="hero-img-grid">
+        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400&h=500&fit=crop&crop=face" alt="Bridal Makeup" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=300&h=200&fit=crop" alt="Wedding" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=300&h=200&fit=crop&crop=face" alt="Hair styling" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASION STRIP -->
+<div class="occasion-strip">
+  <div class="occasion-inner">
+    <span class="occasion-label">For Every Occasion —</span>
+    <div class="occasion-items">
+      <div class="occasion-item">💍 Bridal</div>
+      <div class="occasion-dot"></div>
+      <div class="occasion-item">💎 Engagement</div>
+      <div class="occasion-dot"></div>
+      <div class="occasion-item">🌸 Reception</div>
+      <div class="occasion-dot"></div>
+      <div class="occasion-item">🎉 Party</div>
+      <div class="occasion-dot"></div>
+      <div class="occasion-item">✨ Events</div>
+      <div class="occasion-dot"></div>
+      <div class="occasion-item">📸 Photoshoots</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Our Services</div>
+      <h2 class="section-title">Beauty in Every Form</h2>
+      <p class="section-sub">Click any service to explore details, gallery & pricing</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card" onclick="openModal('makeup')">
+        <div class="service-icon-wrap"><span class="service-icon">💄</span></div>
+        <div class="service-name">All Types of Makeup</div>
+        <p class="service-brief">From natural day looks to dramatic bridal transformations. Airbrush, HD, and traditional styles available.</p>
+        <div class="service-arrow">Explore Service →</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('dress')">
+        <div class="service-icon-wrap"><span class="service-icon">👗</span></div>
+        <div class="service-name">Dress Designing</div>
+        <p class="service-brief">Custom-tailored ethnic and fusion wear. Lehengas, anarkalis, and bridal gowns crafted to perfection.</p>
+        <div class="service-arrow">Explore Service →</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('saree')">
+        <div class="service-icon-wrap"><span class="service-icon">🥻</span></div>
+        <div class="service-name">Saree Pre-Plating & Draping</div>
+        <p class="service-brief">Expert saree draping in 20+ styles — Nivi, Bengali, Gujarati, Maharashtrian, and more for every occasion.</p>
+        <div class="service-arrow">Explore Service →</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('hair')">
+        <div class="service-icon-wrap"><span class="service-icon">💇‍♀️</span></div>
+        <div class="service-name">Hairstyles</div>
+        <p class="service-brief">Bridal updos, party waves, braids, and global hair styling. Using premium products for lasting looks.</p>
+        <div class="service-arrow">Explore Service →</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('photo')">
+        <div class="service-icon-wrap"><span class="service-icon">📸</span></div>
+        <div class="service-name">Photoshoots</div>
+        <p class="service-brief">Curated makeover photoshoots — bridal portraits, pre-wedding, maternity, and fashion editorial sessions.</p>
+        <div class="service-arrow">Explore Service →</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('events')">
+        <div class="service-icon-wrap"><span class="service-icon">🎁</span></div>
+        <div class="service-name">Surprise Events & Planning</div>
+        <p class="service-brief">Intimate surprises, themed parties, anniversary setups, and full event coordination with décor.</p>
+        <div class="service-arrow">Explore Service →</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Why Choose ParvAglam</div>
+      <h2 class="section-title">Excellence in Every Detail</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">🌿</span>
+        <h3>Premium Products</h3>
+        <p>Only internationally trusted, skin-safe, and long-lasting makeup and hair care brands.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">👑</span>
+        <h3>Expert Artists</h3>
+        <p>Certified makeup artists with 8+ years of expertise in bridal and editorial beauty.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🛡️</span>
+        <h3>Hygienic & Professional</h3>
+        <p>Strict hygiene protocols, sanitized tools, and a professional studio environment always.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">✨</span>
+        <h3>Customized Looks</h3>
+        <p>Every look is tailored to your features, skin tone, outfit, and occasion preferences.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Our Work</div>
+      <h2 class="section-title">A Glimpse of Our Transformations</h2>
+    </div>
+    <div class="gallery-masonry">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400&h=500&fit=crop&crop=face" alt="Bridal Makeup" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Bridal Makeup</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=300&fit=crop" alt="Engagement" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Engagement Look</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=400&h=460&fit=crop&crop=face" alt="Hair Styling" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Bridal Hairstyle</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=400&h=340&fit=crop&crop=face" alt="Party Look" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Party Glam</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?w=400&h=400&fit=crop" alt="Saree" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Saree Draping</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=350&fit=crop&crop=face" alt="Photoshoot" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Photoshoot</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1560264418-c4445382edbc?w=400&h=440&fit=crop" alt="Event Decor" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Event Decor</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1546961342-ea5f62d5a27b?w=400&h=320&fit=crop&crop=face" alt="Makeup" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">HD Makeup</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=400&h=380&fit=crop&crop=face" alt="Bridal" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Bridal Portrait</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2 class="section-title">Book Your Appointment</h2>
+      <p class="section-sub">Available in India & Malaysia — reach us anytime</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="contact-icon-circle">📞</div>
+          <div>
+            <div class="contact-card-label">India</div>
+            <div class="contact-card-value">+91 9398170603</div>
+            <div class="contact-card-sub">Available 9am – 8pm IST</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon-circle">📞</div>
+          <div>
+            <div class="contact-card-label">Malaysia</div>
+            <div class="contact-card-value">+60 162858329</div>
+            <div class="contact-card-sub">Available 9am – 8pm MYT</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon-circle">📸</div>
+          <div>
+            <div class="contact-card-label">Instagram</div>
+            <div class="contact-card-value">@parvaglam_makeovers</div>
+            <div class="contact-card-sub">DM for quick appointments</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon-circle">⏰</div>
+          <div>
+            <div class="contact-card-label">Studio Hours</div>
+            <div class="contact-card-value">Mon – Sun: 8am – 9pm</div>
+            <div class="contact-card-sub">Home visits available on request</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-form" id="bookForm">
+        <h3>✨ Book Your Appointment</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Priya Sharma">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 9XXXXXXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Required</label>
+          <select>
+            <option>All Types of Makeup</option>
+            <option>Dress Designing</option>
+            <option>Saree Pre-Plating & Draping</option>
+            <option>Hairstyles</option>
+            <option>Photoshoots</option>
+            <option>Surprise Events & Planning</option>
+            <option>Bridal Full Package</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Occasion</label>
+            <select>
+              <option>Bridal</option>
+              <option>Engagement</option>
+              <option>Reception</option>
+              <option>Party</option>
+              <option>Photoshoot</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message / Special Requirements</label>
+          <textarea placeholder="Tell us about your vision for the look..."></textarea>
+        </div>
+        <button class="modal-cta" onclick="submitBooking()">💌 Confirm Appointment Request</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-text">PARV<span>AGLAM</span></div>
+        <p>Transforming Beauty into Elegance. Premium makeover & events studio serving India and Malaysia with over 8 years of experience.</p>
+        <div class="social-links" style="margin-top:1rem">
+          <a class="social-link" href="#">📸</a>
+          <a class="social-link" href="#">💬</a>
+          <a class="social-link" href="#">📱</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#" onclick="openModal('makeup');return false">All Types of Makeup</a></li>
+          <li><a href="#" onclick="openModal('dress');return false">Dress Designing</a></li>
+          <li><a href="#" onclick="openModal('saree');return false">Saree Draping</a></li>
+          <li><a href="#" onclick="openModal('hair');return false">Hairstyles</a></li>
+          <li><a href="#" onclick="openModal('photo');return false">Photoshoots</a></li>
+          <li><a href="#" onclick="openModal('events');return false">Surprise Events</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">India: +91 9398170603</a></li>
+          <li><a href="#">Malaysia: +60 162858329</a></li>
+          <li><a href="#">@parvaglam_makeovers</a></li>
+          <li><a href="#contact">Book Appointment</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ParvAglam Makeovers & Events. Making Every Moment Beautiful & Memorable 💕</p>
+      <p>India 🇮🇳 · Malaysia 🇲🇾</p>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY BOOK BUTTON -->
+<button class="sticky-book" onclick="scrollToBook()">
+  <div class="pulse"></div>
+  Book Appointment Now
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- SERVICE MODALS -->
+<div class="modal-overlay" id="modal" onclick="closeOnOverlay(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalInner"></div>
+  </div>
+</div>
+
+<script>
+const services = {
+  makeup: {
+    title: "All Types of Makeup",
+    emoji: "💄",
+    hero: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900&h=300&fit=crop&crop=top",
+    desc: "From natural everyday glows to dramatic bridal transformations — our artists master every style. We use only premium international brands ensuring skin safety, long-lasting wear, and flawless finish. Whether you're walking down the aisle or attending a cocktail party, we create looks that make you feel extraordinary.",
+    features: [
+      {icon:"👰",title:"Bridal Makeup",desc:"Traditional, fusion, and destination wedding looks. HD and airbrush techniques."},
+      {icon:"💅",title:"Party & Glam",desc:"Cocktail, reception, and evening glam with dramatic eyes and bold lips."},
+      {icon:"🌸",title:"Engagement Makeup",desc:"Soft, romantic looks with dewy skin and rosy hues perfect for engagement ceremonies."},
+      {icon:"🎭",title:"HD & Airbrush",desc:"Camera-perfect finish with HD and airbrush techniques for photoshoots and events."},
+      {icon:"🌿",title:"Natural Day Looks",desc:"Lightweight, breathable looks for mehndi, haldi, and daytime functions."},
+      {icon:"✈️",title:"On-Site Services",desc:"We travel to your home, hotel, or venue across India and Malaysia."}
+    ],
+    gallery:[
+      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=300&h=200&fit=crop&crop=face",
+      "https://images.unsplash.com/photo-1546961342-ea5f62d5a27b?w=300&h=200&fit=crop&crop=face",
+      "https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=300&h=200&fit=crop&crop=face"
+    ],
+    priceLabel:"Starting from",
+    price:"₹3,500 / RM 200"
+  },
+  dress: {
+    title: "Dress Designing",
+    emoji: "👗",
+    hero: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=900&h=300&fit=crop&crop=top",
+    desc: "Our in-house designers create stunning custom ethnic and fusion wear for your most important moments. From intricate lehenga cholis to contemporary fusion gowns, every piece is crafted with premium fabrics and detailed embroidery tailored precisely to your measurements and style vision.",
+    features: [
+      {icon:"👑",title:"Bridal Lehengas",desc:"Custom lehenga designs with zari, sequin, or hand embroidery work."},
+      {icon:"🌺",title:"Anarkali Suits",desc:"Flowing anarkali designs for engagement, reception, and special occasions."},
+      {icon:"✨",title:"Fusion Gowns",desc:"Indo-western fusion wear that blends tradition with modern elegance."},
+      {icon:"🪡",title:"Custom Tailoring",desc:"Perfect fit guaranteed with multiple fittings and alterations included."},
+      {icon:"🎨",title:"Colour Consultation",desc:"Expert guidance on colours that complement your skin tone and occasion."},
+      {icon:"💎",title:"Premium Fabrics",desc:"Silk, georgette, organza, velvet, and net fabrics sourced from top mills."}
+    ],
+    gallery:[
+      "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1520975954732-35dd22299614?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1519741497674-611481863552?w=300&h=200&fit=crop"
+    ],
+    priceLabel:"Custom pricing from",
+    price:"₹8,000 / RM 450"
+  },
+  saree: {
+    title: "Saree Pre-Plating & Draping",
+    emoji: "🥻",
+    hero: "https://images.unsplash.com/photo-1568254183919-78a4f43a2877?w=900&h=300&fit=crop&crop=top",
+    desc: "Saree draping is an art, and our experts have mastered 20+ regional styles. Whether you want a classic Nivi drape for a wedding or an elegant Bengali style for a cultural ceremony, we ensure every pleat is perfect and every fold is elegant. Pre-plated sarees available for easy wearing.",
+    features: [
+      {icon:"🌸",title:"Nivi Style",desc:"The most popular drape — perfect for weddings, receptions, and formal events."},
+      {icon:"🌺",title:"Bengali & Gujarati",desc:"Regional specialty drapes with authentic pleating and pallu arrangements."},
+      {icon:"👘",title:"Maharashtrian",desc:"Nauvari and Kashtha styles for traditional Maharashtrian ceremonies."},
+      {icon:"💫",title:"Pre-Plated Sarees",desc:"We pre-pleat and pin your saree so you can wear it easily on your own."},
+      {icon:"🎀",title:"Fancy Drapes",desc:"Modern, creative draping styles for fashion shoots and themed events."},
+      {icon:"⏱️",title:"Quick Service",desc:"30–45 minute draping sessions available at home or studio."}
+    ],
+    gallery:[
+      "https://images.unsplash.com/photo-1568254183919-78a4f43a2877?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=300&h=200&fit=crop&crop=bottom",
+      "https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=300&h=200&fit=crop"
+    ],
+    priceLabel:"Starting from",
+    price:"₹800 / RM 60"
+  },
+  hair: {
+    title: "Hairstyles",
+    emoji: "💇‍♀️",
+    hero: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&h=300&fit=crop&crop=top",
+    desc: "Crowning glory deserves the best. Our hair stylists create breathtaking updos, romantic waves, traditional braids, and modern styles using premium international hair care products. From classic bridal buns adorned with flowers to sleek Hollywood waves — every style is crafted to last all day and night.",
+    features: [
+      {icon:"👸",title:"Bridal Updos",desc:"Classic buns, chignons, and juda styles adorned with flowers or accessories."},
+      {icon:"🌊",title:"Curls & Waves",desc:"Soft romantic curls, beach waves, and glossy Hollywood waves for events."},
+      {icon:"🎀",title:"Braids & Plaits",desc:"French braids, fishtails, boho braids, and traditional Indian plaits."},
+      {icon:"✂️",title:"Blow-dry & Styling",desc:"Expert blow-dry, straightening, and volume styling for any occasion."},
+      {icon:"💐",title:"Floral Hair Décor",desc:"Fresh flower arrangements and accessories expertly pinned into hairstyles."},
+      {icon:"🌟",title:"Hair Treatments",desc:"Deep conditioning and serum treatments for glossy, healthy-looking hair."}
+    ],
+    gallery:[
+      "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=300&h=200&fit=crop"
+    ],
+    priceLabel:"Starting from",
+    price:"₹1,200 / RM 80"
+  },
+  photo: {
+    title: "Photoshoots",
+    emoji: "📸",
+    hero: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&h=300&fit=crop",
+    desc: "Our photoshoots are an immersive experience — full makeover + styling + professional photography in curated settings. Perfect for brides-to-be, mothers-to-be, or anyone who wants to celebrate their beauty. We handle concept, makeup, hair, outfit, and shoot all under one roof.",
+    features: [
+      {icon:"💒",title:"Bridal Portfolio",desc:"Full bridal shoot with makeup, hair, and outfit — the perfect pre-wedding keepsake."},
+      {icon:"🤰",title:"Maternity Shoots",desc:"Elegant and artistic maternity photography celebrating motherhood."},
+      {icon:"👘",title:"Ethnic Fashion",desc:"Ethnic wear editorial shoots in sarees, lehengas, and designer suits."},
+      {icon:"🌹",title:"Couple Shoots",desc:"Romantic couple portraits for anniversaries and pre-wedding memories."},
+      {icon:"🎂",title:"Birthday Glam",desc:"Get glam, get photographed! Birthday makeover + shoot packages available."},
+      {icon:"📱",title:"Social Media Content",desc:"Instagram-ready content creation with professional lighting and editing."}
+    ],
+    gallery:[
+      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=300&h=200&fit=crop&crop=top",
+      "https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1546961342-ea5f62d5a27b?w=300&h=200&fit=crop"
+    ],
+    priceLabel:"Packages starting",
+    price:"₹5,000 / RM 300"
+  },
+  events: {
+    title: "Surprise Events & Planning",
+    emoji: "🎁",
+    hero: "https://images.unsplash.com/photo-1560264418-c4445382edbc?w=900&h=300&fit=crop",
+    desc: "Turn ordinary moments into extraordinary memories. From intimate surprise birthday setups to elaborate anniversary celebrations, our event planning team handles every detail — décor, balloons, catering coordination, photography, and experience design — so you can enjoy the magic without the stress.",
+    features: [
+      {icon:"💝",title:"Surprise Birthdays",desc:"Secret setups with balloon arches, personalized décor, and heartfelt backdrops."},
+      {icon:"💍",title:"Proposals & Anniversaries",desc:"Romantic setups for proposals, anniversaries, and Valentine's celebrations."},
+      {icon:"🎊",title:"Themed Parties",desc:"Fully themed party planning — Bollywood, Floral, Royal, and more."},
+      {icon:"🌸",title:"Baby Showers",desc:"Elegant, Pinterest-worthy baby shower décor and coordination services."},
+      {icon:"🎬",title:"Event Photography",desc:"In-house photographer to capture every surprised smile and joyful tear."},
+      {icon:"🎪",title:"Full Coordination",desc:"End-to-end vendor coordination, timeline management, and on-day supervision."}
+    ],
+    gallery:[
+      "https://images.unsplash.com/photo-1560264418-c4445382edbc?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1519741497674-611481863552?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=300&h=200&fit=crop"
+    ],
+    priceLabel:"Event packages from",
+    price:"₹4,500 / RM 280"
+  }
+};
+
+function openModal(id) {
+  const s = services[id];
+  document.getElementById('modalInner').innerHTML = `
+    <div class="modal-hero">
+      <img src="${s.hero}" alt="${s.title}">
+      <div class="modal-hero-overlay"></div>
+      <div class="modal-hero-title">${s.emoji} ${s.title}</div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">${s.desc}</p>
+      <div class="modal-features">
+        ${s.features.map(f=>`
+          <div class="modal-feature">
+            <div class="modal-feature-icon">${f.icon}</div>
+            <div class="modal-feature-text"><strong>${f.title}</strong>${f.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="modal-gallery">
+        <div class="modal-gallery-title">✨ Our Work</div>
+        <div class="modal-gallery-grid">
+          ${s.gallery.map(g=>`<img src="${g}" alt="Gallery" loading="lazy">`).join('')}
+        </div>
+      </div>
+      <div class="modal-pricing">
+        <div>
+          <div class="modal-price-label">${s.priceLabel}</div>
+          <div class="modal-price-range">${s.price}</div>
+        </div>
+        <div style="font-size:0.8rem;color:var(--charcoal);max-width:200px;text-align:right">Custom packages available for bridal & event bundles</div>
+      </div>
+      <button class="modal-cta" onclick="closeModal();scrollToBook()">💌 Book This Service Now</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow='';
+}
+
+function closeOnOverlay(e) {
+  if(e.target===document.getElementById('modal')) closeModal();
+}
+
+function scrollToBook() {
+  document.getElementById('bookForm').scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>{
+    document.querySelector('.book-form').style.boxShadow='0 0 0 3px var(--rose-light)';
+    setTimeout(()=>document.querySelector('.book-form').style.boxShadow='',1500);
+  },600);
+}
+
+function submitBooking() {
+  const inputs = document.querySelectorAll('.book-form input, .book-form select');
+  let valid = true;
+  inputs.forEach(i=>{if(!i.value)valid=false});
+  if(!valid){showToast('Please fill in all required fields 💕');return;}
+  showToast('✅ Appointment request sent! We\'ll call you shortly 💌');
+}
+
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// Animate on scroll
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.service-card,.why-card,.contact-card').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
